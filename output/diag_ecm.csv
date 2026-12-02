@@ -1,0 +1,3 @@
+residual,alpha (weekly),alpha t (NW),half-life weeks,half-life years,90% closure years,NEMO 90% closure years
+static EG residual 2005-24 (ECM),-0.017957795208165143,-2.819344229372388,38.25105913864539,0.7355972911277959,2.4436013079204635,4.5
+rolling 260w out-of-sample residual 2011-24 (AR on level),-0.06376812710575872,,10.519426763664544,0.20229666853201048,0.6720149866986017,4.5

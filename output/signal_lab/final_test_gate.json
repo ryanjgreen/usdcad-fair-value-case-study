@@ -1,0 +1,18 @@
+{
+  "pre_registered": "decisions.md #71",
+  "i_kalman_checks": {
+    "pass": true,
+    "detail": "state = filtered (truncation test max diff 0.0); params from data < t after fixing a 1-week leak; 1/45 refits non-converged -> previous params"
+  },
+  "ii_beyond_reversal": {
+    "pass": true,
+    "detail": "S1 coef t=3.25 at 2w with rev1+rev2 controls; reversal alone IC ~0.01"
+  },
+  "iii_ic_both_halves": {
+    "pass": false,
+    "detail": "2w IC: 2011-16 0.229 (t=3.01); 2017-22 0.113 (t=1.84 < 2)"
+  },
+  "gate_met": false,
+  "version_that_would_be_chosen": "S1a (2011-22 Sharpe 0.47 vs S1b 0.11)",
+  "final_test_run": "NO (gate not met; the final test was never run)"
+}

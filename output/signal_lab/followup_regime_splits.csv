@@ -1,0 +1,13 @@
+strategy,split,state,live weeks,mean weekly net (bp),ann. Sharpe (live weeks)
+"S1a continuous clip(-z,-2,2)",VIX > 30,True,27,1.472929945662546,0.09887445883176954
+"S1a continuous clip(-z,-2,2)",VIX > 30,False,493,6.296661765700032,0.539938444840701
+"S1a continuous clip(-z,-2,2)",MOVE above median,True,272,2.8420184349751354,0.26404932732642167
+"S1a continuous clip(-z,-2,2)",MOVE above median,False,248,9.560461067378094,0.7403827627885031
+"S1a continuous clip(-z,-2,2)",ADX < 20,True,182,4.353879651288107,0.401357593057067
+"S1a continuous clip(-z,-2,2)",ADX < 20,False,338,6.957447522155528,0.5634800658259034
+"S1b threshold |z|>=1, exit 0/2w",VIX > 30,True,10,0.27566686626916226,0.017320200063357813
+"S1b threshold |z|>=1, exit 0/2w",VIX > 30,False,129,4.25289342812777,0.3902153173016995
+"S1b threshold |z|>=1, exit 0/2w",MOVE above median,True,82,-2.162699397695251,-0.1969737088388538
+"S1b threshold |z|>=1, exit 0/2w",MOVE above median,False,57,12.784583710564641,1.0990222366535172
+"S1b threshold |z|>=1, exit 0/2w",ADX < 20,True,41,1.1534168770863962,0.1120976617527573
+"S1b threshold |z|>=1, exit 0/2w",ADX < 20,False,98,5.14377376459828,0.44021831346021156

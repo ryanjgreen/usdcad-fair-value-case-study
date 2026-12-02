@@ -1,0 +1,124 @@
+% USDCAD research note, Ryan Green, Nov 2026. Compile: tectonic main.tex
+% v3 (final). Previous versions: main_v1.tex, main_v2.tex
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[letterpaper,top=0.62in,bottom=0.62in,left=0.65in,right=0.65in,columnsep=0.24in]{geometry}
+\usepackage{newpxtext,newpxmath}
+\usepackage[protrusion=true]{microtype}
+\usepackage{graphicx,booktabs,xcolor,enumitem,titlesec}
+\usepackage[labelfont=bf,textfont=bf,font={small},skip=3pt,justification=raggedright,singlelinecheck=false]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{HTML}{2B3A4A}
+\definecolor{boxbg}{HTML}{F1F3F5}
+\DeclareCaptionFont{capsize}{\fontsize{9.5}{11.2}\selectfont}
+\captionsetup{font=capsize}
+\titleformat{\section}{\normalfont\fontsize{10.5}{12}\selectfont\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{5pt}{1.5pt}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0.9em}
+\setlist{nosep,leftmargin=1.1em}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\pagestyle{empty}
+\newcommand{\src}[1]{\textsuperscript{\,#1}}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+\begin{document}
+\twocolumn[{%
+\begin{center}
+\begin{minipage}{\textwidth}
+{\fontsize{19}{22}\selectfont\bfseries\color{accent} USDCAD: fair value tells you where it is, not where it's going}\\[3pt]
+{\fontsize{11}{13}\selectfont\itshape A three-driver fair-value model, tested as a trading signal}\\[3pt]
+{\fontsize{10}{12}\selectfont Ryan Green \quad\textbar\quad November 2026 \quad\textbar\quad FX strategy research note}\\[-4pt]
+{\color{accent}\rule{\textwidth}{0.6pt}}\\[2pt]
+\colorbox{boxbg}{\begin{minipage}{\dimexpr\textwidth-2\fboxsep}
+\vspace{2pt}{\bfseries\color{accent} Key takeaways}\vspace{1pt}
+\begin{itemize}
+\item Rates, oil and the dollar explain USDCAD's level; their weights shift over time.
+\item Fading the gap to fair value doesn't make money: every value variant lost in the 2023--26 holdout.
+\item When FX and fundamentals disagree, fundamentals usually blink first.
+\item One signal shows promise: fading only the short-lived part of the gap predicted 1--4 week returns in 2013--22, but it wasn't stable enough to pass my pre-set bar, so I didn't test it out of sample.
+\end{itemize}\vspace{1pt}
+\end{minipage}}
+\end{minipage}
+\end{center}\vspace{2pt}}]
+
+\section{1. Why is CAD weak with oil near \$88?}
+On 20 November WTI closed at \$87.59 and USDCAD at 1.432. Oil that high should mean a strong loonie, so why isn't it? First, rates: the US--Canada 2-year spread, the market's bet on the Fed's path against the BoC's, still favours the dollar. Second, CAD's sensitivity to oil has fallen by more than half since 2015. Third, the broad dollar, measured with EURUSD because DXY includes CAD itself. Put together, my fair value is \textbf{1.417}: a gap of +1.1\%, z $=+0.9$, below any entry threshold, so \textbf{I'm flat} (Figure~2).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{fig1_rolling_betas}
+\caption{The spread's sign is the most consistent (always positive since 2011), though its size swelled $\sim$10$\times$ in 2015--18; oil's fell}
+\end{figure}
+
+\section{2. What drives USDCAD}
+I model log USDCAD on three drivers: the US--Canada 2-year yield spread, log WTI and log EURUSD (a dollar factor that leaves CAD out). Each week the betas are fitted on the previous 260 weeks only, so the gap is out of sample (Figure~1). \textbf{The spread's sign is the most consistent} (always positive since 2011), though its size swelled $\sim$10$\times$ in 2015--18, when BoC cuts coincided with the oil collapse. Today it is 5.9\% per 100\,bp, about three times the Bank of Canada's NEMO estimate of $\sim$2\%.\src{1} \textbf{Oil's beta fell} from about $-0.16$ before 2015 to $-0.06$ after, which the literature ties to the wide WCS discount and foreign ownership of oil-sands cash flows.\src{2} \textbf{EURUSD's turned more negative}. The drivers are correlated and in different units, so there is no clean ranking.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{fig2_fair_value}
+\caption{Spot tracks fair value; today CAD is 1.1\% cheap}
+\end{figure}
+
+\section{3. Does the gap trade?}
+The trade: fade the gap when $|z|$ crosses 1 or 2, exit at zero or after 13 weeks, net of costs and carry. Rules, filters and a 2023--26 holdout were fixed before any P\&L was computed, and the holdout was scored once; that protected the rules, not the model choice. Both variants lost in the holdout while buy-and-hold made money (Table~1). Fit isn't forecasting, either: last week's driver moves call this week's direction 50\% of the time, the Meese--Rogoff result.\src{3}
+
+\begin{table}[t]
+\centering\fontsize{9.5}{11.2}\selectfont
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Sharpe ratio} & \multicolumn{2}{c}{Holdout} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+ & 2011--16 & 2017--22 & 2023--26 & trades & net \% \\
+\midrule
+Value, $|z|\ge2$ & \phantom{$-$}0.34 & $-0.31$ & $-0.45$ & 3 & $-3.8$ \\
+Value, $|z|\ge1$ & $-0.04$ & \phantom{$-$}1.05 & $-0.44$ & 8 & $-5.4$ \\
+Buy and hold & \phantom{$-$}0.53 & \phantom{$-$}0.07 & \phantom{$-$}0.53 & -- & $+10.4$ \\
+\bottomrule
+\end{tabular}
+\caption{Train, validation and holdout: both value variants lost in the holdout}
+\end{table}
+
+\section{4. Why it fails}
+Fair value does the moving. Regressing future changes on today's gap (Figure~3), fair value moves 0.73 of the gap toward spot within 26 weeks (t $=3.1$); spot doesn't revert (+0.11, not significant). \textbf{Net closure is about 0.62} (95\% CI 0.39--0.85), and part of fair value's move is just the rolling refit catching up, as Engel and West would predict.\src{4} Nor is the gap reliably stationary (Engle--Granger p $=0.22$).
+
+\textbf{2019 shows the mechanics.} The Fed cut three times (July, September, October) while the BoC held at 1.75\%. Fair value fell about 6\% while spot fell only 2\%. The gap peaked in October (z $=2.8$) and had roughly halved by January, with spot and fair value each doing about half the closing.
+
+\textbf{Why the gap is a weak signal to begin with.} Every input here is itself a forward-looking market price, so ``fair value'' is not an independent anchor: it is what the rates, oil and dollar markets imply USDCAD should be. A gap means FX disagrees with those markets, and FX usually knows something the inputs don't: positioning, flows, policy risk. Most of the gap measures what the model is missing, not mispricing. Real dislocations show up only at extremes, and those are rare: twelve 2-sigma episodes since 2011. Even then, spot came back in four of the six episodes it built itself, and in only two of the six built by a driver.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{fig3_gap_closure}
+\caption{Fair value moves toward spot; spot does not revert}
+\end{figure}
+
+\section{5. Where the information is}
+Only about a third of the gap's movement mean-reverts, and it fades within two weeks. The fast-gap signal targets just that part: fading only the short-lived, mean-reverting part of the gap, extracted with a Kalman filter (forward pass only, no look-ahead). Its IC is 0.11, 0.16 and 0.18 at 1, 2 and 4 weeks (t up to 3.3; Figure~4), and it adds information beyond plain price reversal (t $=3.2$). The signal starts in 2013. A continuous, vol-scaled version earns a Sharpe of 0.47 (deflated $\approx$0.26), measured over 2011--22 including the flat warm-up years, so if anything understated; delaying fills until after the Fed's H.10 release cuts that to 0.37. The pre-set gate needed t $>2$ in both halves; 2017--22 reached 1.84. The fast-gap signal never touched 2023+ data, and \textbf{the final test was not run, by design.}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{fig4_s1_ic}
+\caption{The fast-gap signal predicts, but more weakly after 2017}
+\end{figure}
+
+\section{6. What else I tested, and next steps}
+Drift after rate surprises, walk-forward machine learning ($\sim$50\% hit rate), RSI exhaustion, slow value with NEMO-anchored betas, value plus momentum, a fair-value filter on breakouts and signal acceleration: none survives multiple-testing adjustment.
+
+\newpage
+Fair value for where, price action for when: DeMark TD-9 exhaustion, taken only in a range regime and only when the gap agrees, made only 9 trades in 12 years, at about +1.1R each (1.1 times the amount risked). Too few to judge; it needs more markets and intraday execution.
+
+All 57 trials were fixed in advance and scored with the deflated Sharpe ratio;\src{5} an independent audit reproduced the numbers, and I fixed a Kalman look-ahead and bad Yahoo data along the way.
+
+\textbf{Next steps.} The gap mostly measures what this model can't see, so first: see more of it, with positioning and flow data (CTA, hedge-fund and bank flows, options skew), consensus expectations, and timelier fundamentals such as an indicator built from company earnings calls. Second, add breadth: the same model across commodity currencies. Third, since FX moves before its fundamentals, test whether the gap predicts the rate spread itself, a rates trade rather than an FX one. Finally, track the fast-gap signal live as a pre-registered out-of-sample test.
+
+\vspace{4pt}
+\noindent\begin{minipage}{\columnwidth}
+{\fontsize{8}{9.4}\selectfont\color{black!75}
+\rule{\columnwidth}{0.4pt}\\
+\textbf{Sources.}\\
+{[1]} Helliwell, Issa, Lafrance \& Zhang, \emph{NEMO: an equation for the C\$}, BoC.\\
+{[2]} Alberta Central (c.\,2024), \emph{The Canadian dollar: a petro-currency no more}.\\
+{[3]} Meese \& Rogoff (1983), \emph{Journal of International Economics} 14.\\
+{[4]} Engel \& West (2005), \emph{Journal of Political Economy} 113.\\
+{[5]} Bailey \& L\'opez de Prado (2014), \emph{J. Portfolio Management} 40.\\
+Data: FRED, BoC Valet, Dukascopy, Interactive Brokers, CFTC. Research window 2011--22; 2023--26 used for the value holdout and some exploratory work.\par}
+\end{minipage}
+\end{document}

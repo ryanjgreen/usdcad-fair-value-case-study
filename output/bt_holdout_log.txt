@@ -1,0 +1,52 @@
+[bt_holdout] weeks 2011-01-07 -> 2026-11-06, last execution 2026-11-16
+
+=== train 2011-16
+                variant  ann return %  ann vol %  Sharpe  Sharpe @5bp  NW p  Holm p  hit rate %  max DD %  # trades  avg hold wks  spot P&L %  carry P&L %  costs %  net P&L %  blocked signal-weeks
+       |z|>=2 no filter         1.316      3.843   0.342        0.329 0.355     NaN      60.000    -4.702       5.0        12.400       7.945        0.178    -0.20      7.923                   0.0
+       |z|>=1 no filter        -0.190      4.440  -0.043       -0.070 0.920     NaN      66.667   -11.459      12.0         8.917      -0.827        0.164    -0.48     -1.143                   0.0
+            |z|>=2 + GO         0.344      3.534   0.097        0.086 0.786     NaN      50.000    -4.702       4.0        13.000       2.209        0.021    -0.16      2.070                   2.0
+            |z|>=1 + GO        -0.165      4.292  -0.038       -0.062 0.924     NaN      60.000    -9.183      10.0         9.900      -0.716        0.125    -0.40     -0.991                   5.0
+BENCH buy & hold USDCAD         4.082      7.755   0.526        0.526 0.175     NaN         NaN   -14.628       NaN           NaN      28.688       -4.100    -0.02     24.568                   NaN
+     BENCH 13w momentum         0.427      7.702   0.055        0.015 0.886     NaN         NaN   -14.968       NaN           NaN       5.073       -1.243    -1.26      2.570                   NaN 
+
+=== validate 2017-22
+                variant  ann return %  ann vol %  Sharpe  Sharpe @5bp  NW p  Holm p  hit rate %  max DD %  # trades  avg hold wks  spot P&L %  carry P&L %  costs %  net P&L %  blocked signal-weeks
+       |z|>=2 no filter        -1.239      3.967  -0.312       -0.325 0.485     NaN      60.000   -14.113       5.0        13.000      -7.497        0.242    -0.20     -7.455                   0.0
+       |z|>=1 no filter         4.267      4.033   1.058        1.032 0.005     NaN      81.818    -4.065      11.0        10.091      25.969        0.136    -0.42     25.684                   0.0
+            |z|>=2 + GO         0.267      3.452   0.077        0.069 0.846     NaN      33.333   -10.989       3.0        13.000       1.586        0.143    -0.12      1.609                   2.0
+            |z|>=1 + GO         3.527      3.701   0.953        0.934 0.013     NaN     100.000    -2.998       7.0        10.571      21.353        0.156    -0.28     21.229                  13.0
+BENCH buy & hold USDCAD         0.357      7.033   0.051        0.051 0.899     NaN         NaN   -18.994       NaN           NaN       1.143        1.007    -0.00      2.150                   NaN
+     BENCH 13w momentum        -3.189      6.987  -0.456       -0.526 0.310     NaN         NaN   -32.704       NaN           NaN     -17.561        0.325    -1.96    -19.196                   NaN 
+
+=== HOLDOUT 2023-26
+                variant  ann return %  ann vol %  Sharpe  Sharpe @5bp  NW p  Holm p  hit rate %  max DD %  # trades  avg hold wks  spot P&L %  carry P&L %  costs %  net P&L %  blocked signal-weeks  Bonferroni x12 p   DSR
+       |z|>=2 no filter        -0.972      2.143  -0.454       -0.475 0.388   0.775      33.333    -4.225       3.0        10.000      -3.217       -0.419    -0.12     -3.756                   0.0               1.0 0.051
+       |z|>=1 no filter        -1.407      3.231  -0.435       -0.476 0.423   0.775      37.500    -8.327       8.0        11.125      -4.437       -0.662    -0.34     -5.439                   0.0               1.0 0.058
+            |z|>=2 + GO        -0.670      2.008  -0.334       -0.357 0.570     NaN      33.333    -4.556       3.0        10.000      -2.051       -0.420    -0.12     -2.592                   1.0               1.0 0.084
+            |z|>=1 + GO        -0.305      3.037  -0.100       -0.136 0.816     NaN      42.857    -5.670       7.0        10.714      -0.180       -0.718    -0.28     -1.178                  11.0               1.0 0.182
+BENCH buy & hold USDCAD         2.695      5.130   0.525        0.525 0.284     NaN         NaN    -6.865       NaN           NaN       6.745        3.672    -0.00     10.417                   NaN               NaN   NaN
+     BENCH 13w momentum        -2.068      5.140  -0.402       -0.496 0.480     NaN         NaN   -12.488       NaN           NaN      -7.167        0.414    -1.24     -7.993                   NaN               NaN   NaN 
+
+Random-walk test
+  horizon wks           period   n  MSPE model / RW  CW t-stat  CW p (one-sided)
+           4    train 2011-16 258            1.049     -1.482             0.931
+           4 validate 2017-22 313            1.005     -1.324             0.907
+           4  HOLDOUT 2023-26 197            0.996      0.789             0.215
+          13    train 2011-16 249            1.122     -1.236             0.892
+          13 validate 2017-22 313            1.038     -0.433             0.667
+          13  HOLDOUT 2023-26 188            1.012     -0.471             0.681 
+
+Episodes
+      start  weeks |z|>=2  start z  peak z        trade  spot  gap % gap built by (prior 13w)  F1 pos z  F2 trend  F3 risk-off blocks    traded (2σ, no filter)?  next-13w spot %  spot move in trade direction %  gap closed %    via spot %    via FV %
+2011-02-11             2   -2.439  -2.746  long USDCAD 0.990 -4.079               spot -1.8%     0.600    -1.000        False     F2                        yes           -1.958                          -1.958         1.332        -1.958       3.291
+2011-07-01            11   -2.878  -3.860  long USDCAD 0.961 -4.646           oil (FV +2.6%)    -2.744    -1.000        False  F1+F2                        yes            7.815                           7.815         3.734         7.815      -4.081
+2011-11-25             1    2.496   2.496 short USDCAD 1.049  4.590               spot +6.2%    -1.896     1.000        False     F2                        yes           -4.875                           4.875         2.638         4.875      -2.237
+2013-06-28            10    2.323   2.892 short USDCAD 1.051  4.721               spot +3.3%    -1.049     1.000        False     F2                        yes           -2.047                           2.047         0.243         2.047      -1.804
+2013-12-06            13    2.138   2.774 short USDCAD 1.066  6.213               spot +2.6%    -1.343     1.000        False     F2                        yes            3.908                          -3.908        -2.229        -3.908       1.679
+2017-06-09             1   -2.278  -2.278  long USDCAD 1.343 -5.490     2y spread (FV +2.1%)    -1.388     0.333        False                               yes          -10.202                         -10.202         6.888       -10.202      17.091
+2018-01-26             1   -2.239  -2.239  long USDCAD 1.232 -4.353               spot -4.4%     1.197    -1.000        False     F2                        yes            4.305                           4.305         2.678         4.305      -1.628
+2019-08-16            16    2.493   2.765 short USDCAD 1.328  4.219     2y spread (FV -4.8%)     0.788     0.333        False                               yes           -0.392                           0.392        -0.136         0.392      -0.529
+2020-02-28             4    2.141   2.141 short USDCAD 1.341  5.461     2y spread (FV -3.1%)     0.802     1.000         True  F2+F3                        yes            2.925                          -2.925         1.150        -2.925       4.075
+2023-08-11             5    2.206   2.608 short USDCAD 1.344  3.158           oil (FV -1.2%)     0.524     0.333        False                               yes            2.419                          -2.419         0.489        -2.419       2.908
+2023-10-13             4    2.013   2.587 short USDCAD 1.365  3.084               spot +3.3%    -1.793     0.333        False        no (already in / disarmed)           -1.856                           1.856         2.070         1.856       0.214
+2026-03-20             3    2.404   2.674 short USDCAD 1.373  3.555           oil (FV -3.2%)     0.277    -1.000        False                               yes            2.949                          -2.949         2.879        -2.949       5.828

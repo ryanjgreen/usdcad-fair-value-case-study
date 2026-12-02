@@ -1,0 +1,6 @@
+test,stat,p,5% crit,note
+"Engle-Granger (static, 2005-24, constant)",-3.42524999281582,0.21672309051109295,-4.106792346034681,"betas: {'const': 0.656, 'spread_2y': 0.05, 'log_wti': -0.082, 'log_eurusd': -0.672}"
+ADF on static residual (constant),-3.423626272098744,0.010179342631448615,-2.864320407484321,plain ADF p-values are too optimistic on an estimated residual; use EG
+"Engle-Granger, rolling 260w windows (every 13w)",,0.09285115589714382,,46% of 61 windows reject no-cointegration at 5% (p shown = median)
+"Johansen trace, H0: rank <= 0",41.704595218900465,,47.8545,do not reject
+"Johansen trace, H0: rank <= 1",25.217975155627933,,29.7961,do not reject

@@ -1,0 +1,14 @@
+# Pinned 2026-11-26 to the versions installed in .venv (Python 3.13.9)
+pandas==3.1.1
+numpy==2.5.5
+scipy==1.18.1
+statsmodels==0.15.0
+matplotlib==3.11.2
+scikit-learn==1.9.1
+openpyxl==3.1.5
+pyarrow==26.0.1
+yfinance==1.8.0
+dukascopy-python==7.0.0
+ib_async==2.1.0
+jupyter==1.1.1
+python-docx==1.2.0

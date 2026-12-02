@@ -1,0 +1,25 @@
+variant,split,state,# trades,win rate %,expectancy R,total R
+TD9 alone trim,realised vol,above median / yes,10,10.0,-0.6578463203445324,-6.578463203445324
+TD9 alone trim,realised vol,below / no,17,5.88235294117647,-1.7395456351220968,-29.572275797075648
+TD9 alone trim,MOVE,above median / yes,11,0.0,-1.9482517534336912,-21.4307692877706
+TD9 alone trim,MOVE,below / no,16,12.5,-0.9199981070468981,-14.71996971275037
+TD9 alone trim,ADX<20,above median / yes,13,15.384615384615385,-0.22593537526293922,-2.93715987841821
+TD9 alone trim,ADX<20,below / no,14,0.0,-2.3723985087216257,-33.21357912210276
+RSI div alone trim,realised vol,above median / yes,0,,,0.0
+RSI div alone trim,realised vol,below / no,3,0.0,-1.4071777031457355,-4.221533109437207
+RSI div alone trim,MOVE,above median / yes,1,0.0,-1.6546107013865263,-1.6546107013865263
+RSI div alone trim,MOVE,below / no,2,0.0,-1.28346120402534,-2.56692240805068
+RSI div alone trim,ADX<20,above median / yes,1,0.0,-1.6546107013865263,-1.6546107013865263
+RSI div alone trim,ADX<20,below / no,2,0.0,-1.28346120402534,-2.56692240805068
+TD9 +both trim,realised vol,above median / yes,3,33.33333333333333,2.325560307779987,6.976680923339961
+TD9 +both trim,realised vol,below / no,4,25.0,-0.5089723568910927,-2.0358894275643706
+TD9 +both trim,MOVE,above median / yes,3,0.0,-1.4250451814933889,-4.275135544480166
+TD9 +both trim,MOVE,below / no,4,50.0,2.303981760063939,9.215927040255757
+TD9 +both trim,ADX<20,above median / yes,7,28.57142857142857,0.70582735653937,4.94079149577559
+TD9 +both trim,ADX<20,below / no,0,,,0.0
+RSI div +both trim,realised vol,above median / yes,0,,,0.0
+RSI div +both trim,realised vol,below / no,1,0.0,-1.6546107013865263,-1.6546107013865263
+RSI div +both trim,MOVE,above median / yes,1,0.0,-1.6546107013865263,-1.6546107013865263
+RSI div +both trim,MOVE,below / no,0,,,0.0
+RSI div +both trim,ADX<20,above median / yes,1,0.0,-1.6546107013865263,-1.6546107013865263
+RSI div +both trim,ADX<20,below / no,0,,,0.0
